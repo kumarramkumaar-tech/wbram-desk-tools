@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WBRam Desk Tools</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="WBRam Desk Tools from WBRam and Team Findings: study tools for NIFTY and BANKNIFTY options in one page. It holds an OI Board, a Rolling Straddle board, Max Pain with IV Smile and a Gamma Exposure view, each a dated snapshot with charts and tables. An options analytics dashboard for education.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1c2230;--mute:#6b7280;--line:#e4e2da;--up:#12855a;--dn:#c8402f;--acc:#1f4fa3;--vw:#b7791f;--ce:#c8402f;--pe:#12855a;--ceL:#efb9b1;--peL:#a9dcc6;--warn:#b7791f}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1a1f29;--ink:#e8eaf0;--mute:#9aa3b2;--line:#2a3140;--up:#3ecf8e;--dn:#ff7b6b;--acc:#7fb0ff;--vw:#f0b858;--ce:#ff7b6b;--pe:#3ecf8e;--ceL:#6b3a35;--peL:#245a45;--warn:#f0b858}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+h1{font-size:24px;margin:0}
+h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}.up{color:var(--up)}.dn{color:var(--dn)}.mute{color:var(--mute)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.brand a{color:inherit;text-decoration:none}
+.sub{color:var(--mute);margin-top:4px}
+.st{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--card);white-space:nowrap}
+.st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-right:7px}
+.st.warn{color:var(--warn);border-color:var(--warn)}.st.warn::before{background:var(--warn)}
+.st.bad{color:var(--dn);border-color:var(--dn)}.st.bad::before{background:var(--dn)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
+.seg button{border:0;background:var(--card);color:var(--ink);font:inherit;padding:7px 16px;cursor:pointer}
+.seg button.on{background:var(--acc);color:var(--card);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:22px}.kpi span,.kpi small{font-size:12px;color:var(--mute)}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.tag{font-size:11.5px;border-radius:5px;padding:2px 6px;border:1px solid var(--line)}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}
+.lg i{display:inline-block;width:16px;height:8px;vertical-align:middle;margin-right:6px;border-radius:2px}
+svg{width:100%;height:auto;display:block}
+.foot{font-size:12px;color:var(--mute);margin-top:18px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.or{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;align-items:center;padding:3px 0}
+.or.atm .k{background:var(--acc);color:var(--card);border-radius:6px}
+.k{text-align:center;font-weight:700}
+.bar{position:relative;height:20px}.bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.bw{display:flex;align-items:center;gap:6px}.bw .bar{flex:1}.bw em{font-style:normal;font-size:12px;width:38px}
+.bw.R{flex-direction:row-reverse}.bw.R em{text-align:right}.L i{right:0}.R i{left:0}
+.hd{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+td.k2{text-align:center;font-weight:700}tr.atm td.k2{color:var(--acc)}
+.key{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;font-size:13px;margin-top:10px}
+@media (max-width:640px){.key{grid-template-columns:1fr}}
+
+
+
+tr.mp td{background:color-mix(in srgb,var(--acc) 12%,transparent);font-weight:700}
+tr.atm td:first-child{color:var(--acc)}
+
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+a.tool{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;color:inherit;text-decoration:none}
+a.tool:hover{border-color:var(--acc)}a.tool b{font-size:18px;display:block}a.tool span{color:var(--mute);font-size:14px}
+a.tool em{font-style:normal;color:var(--acc);font-weight:600;font-size:14px;display:block;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="sec-home">
+  <div class="brand">WBRam and Team Findings</div>
+  <h1 style="font-size:28px;margin-top:2px">WBRam Desk Tools</h1>
+  <div class="sub">Study tools for NIFTY and BANKNIFTY options. Each tool updates by itself every few minutes during market hours and shows its last update time at the top right.</div>
+  <div class="grid"><a class="tool" href="#oi"><b>OI Board</b><span>Call and put open interest by strike, today's change, put-call ratio and build-up type.</span><em>Open OI Board →</em></a><a class="tool" href="#straddle"><b>Rolling Straddle</b><span>At-the-money straddle premium through the day against its average, with the break-even band.</span><em>Open Rolling Straddle →</em></a><a class="tool" href="#max-pain"><b>Max Pain and IV Smile</b><span>The strike where option buyers lose the most at expiry, and implied volatility across strikes.</span><em>Open Max Pain and IV Smile →</em></a><a class="tool" href="#gamma"><b>Gamma Exposure</b><span>Gamma exposure by strike, the net figure and the level where it flips sign.</span><em>Open Gamma Exposure →</em></a><a class="tool" href="https://claude.ai/artifact/Ji2EMi9AhkDj2h2ucXrXpp"><b>MP Eagle View</b><span>NIFTY Market Profile view from the MP Console.</span><em>Open MP Eagle View →</em></a></div>
+  <div class="foot">Values are delayed by a few minutes. For education and study only. This is not investment advice or a recommendation to buy or sell. — WBRam and Team Findings</div>
+</section>
+<section id="sec-oi" hidden>
+  <div class="top"><div class="brand"><a href="#home">← WBRam and Team Findings</a></div><div class="st" id="oi-st">Loading…</div></div>
+  <h1>OI Board</h1>
+  <div class="sub" id="oi-sub">&nbsp;</div>
+  <div class="seg"><button class="on" data-u="NIFTY">NIFTY</button><button data-u="BANKNIFTY">BANKNIFTY</button></div>
+
+  <div class="kpis">
+    <div class="kpi"><span>Put-call ratio (shown strikes)</span><b class="num" id="oi-k1">–</b><small id="oi-k1s"></small></div>
+    <div class="kpi"><span>Largest call OI</span><b class="num" id="oi-k2">–</b><small id="oi-k2s"></small></div>
+    <div class="kpi"><span>Largest put OI</span><b class="num" id="oi-k3">–</b><small id="oi-k3s"></small></div>
+    <div class="kpi"><span>Biggest addition today</span><b class="num" id="oi-k4">–</b><small id="oi-k4s"></small></div>
+  </div>
+
+  <div class="card">
+    <h2>Open interest by strike</h2>
+    <div class="lg"><span><i style="background:var(--ceL)"></i>Call OI at previous close</span><span><i style="background:var(--ce)"></i>Call OI now</span><span><i style="background:var(--peL)"></i>Put OI at previous close</span><span><i style="background:var(--pe)"></i>Put OI now</span></div>
+    <div class="or hd"><span>Calls (lakh)</span><span class="k" style="font-weight:600">Strike</span><span style="text-align:right">Puts (lakh)</span></div>
+    <div id="oi-bars"></div>
+    <div class="mute" style="font-size:12px;margin-top:8px">The highlighted strike is nearest to the index. Pale bar: yesterday's closing OI. Solid bar: OI now. A solid bar longer than the pale one means positions were added today.</div>
+  </div>
+
+  <div class="card">
+    <h2>OI added through the day</h2>
+    <div class="lg"><span><i style="background:var(--ce)"></i>Calls, change since previous close</span><span><i style="background:var(--pe)"></i>Puts, change since previous close</span></div>
+    <svg id="oi-tr" viewBox="0 0 900 260" role="img" aria-label="Call and put open interest change through the day"></svg>
+    <div class="mute" style="font-size:12px;margin-top:8px">Total of the strikes shown, in lakh. A rising line means positions are being added on that side; a falling line means they are being closed.</div>
+  </div>
+
+  <div class="card">
+    <h2>Build-up by strike</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Call build-up</th><th>Call premium</th><th>Call OI chg</th><th>Call OI</th><th style="text-align:center">Strike</th><th>Put OI</th><th>Put OI chg</th><th>Put premium</th><th>Put build-up</th></tr></thead>
+      <tbody id="oi-tb"></tbody>
+    </table></div>
+    <div class="key">
+      <div><b>Long build-up</b> · OI up, premium up</div><div><b>Short build-up</b> · OI up, premium down</div>
+      <div><b>Short covering</b> · OI down, premium up</div><div><b>Long unwinding</b> · OI down, premium down</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    OI is in lakh shares (not lots). Changes are measured from the previous session's last reading. Build-up labels read OI and premium together; they cannot say who started the trade.<br>
+    Updates by itself every few minutes during market hours. For education and study only. This is not investment advice or a recommendation to buy or sell. — WBRam and Team Findings
+  </div>
+</section><section id="sec-straddle" hidden>
+  <div class="top"><div class="brand"><a href="#home">← WBRam and Team Findings</a></div><div class="st" id="straddle-st">Loading…</div></div>
+  <h1>Rolling Straddle</h1>
+  <div class="sub" id="straddle-sub">&nbsp;</div>
+  <div class="seg"><button class="on" data-u="NIFTY">NIFTY</button><button data-u="BANKNIFTY">BANKNIFTY</button></div>
+
+  <div class="kpis">
+    <div class="kpi"><span>Straddle premium now</span><b class="num" id="straddle-k1">–</b><small id="straddle-k1s"></small></div>
+    <div class="kpi"><span>Change since first reading</span><b class="num" id="straddle-k2">–</b><small id="straddle-k2s"></small></div>
+    <div class="kpi"><span>Against day's average (VWAP)</span><b class="num" id="straddle-k3">–</b><small id="straddle-k3s"></small></div>
+    <div class="kpi"><span>Break-even band at expiry</span><b class="num" id="straddle-k4" style="font-size:18px;line-height:27px">–</b><small id="straddle-k4s"></small></div>
+  </div>
+
+  <div class="card">
+    <h2>Straddle premium through the day</h2>
+    <div class="lg"><span><i style="background:var(--acc)"></i>Straddle premium</span><span><i style="background:var(--vw)"></i>Day's average (VWAP)</span><span class="mute">○ strike rolled at this step</span></div>
+    <svg id="straddle-c1" viewBox="0 0 900 300" role="img" aria-label="Straddle premium and its average through the day"></svg>
+  </div>
+  <div class="card">
+    <h2>Index path</h2>
+    <svg id="straddle-c2" viewBox="0 0 900 200" role="img" aria-label="Index through the day"></svg>
+  </div>
+  <div class="card">
+    <h2>Step by step (latest first)</h2>
+    <div class="scroll" style="max-height:420px;overflow-y:auto"><table><thead><tr><th>Time</th><th>Index</th><th>Strike</th><th>Call</th><th>Put</th><th>Straddle</th><th>Average</th><th>vs average</th></tr></thead><tbody id="straddle-tb"></tbody></table></div>
+  </div>
+
+  <div class="foot">
+    How to read: a premium that keeps falling below its average while the index stays in a range shows time decay at work. A premium rising above its average shows the market paying up for movement. The break-even band is the current strike plus and minus the premium.<br>
+    Updates by itself every few minutes during market hours. For education and study only. This is not investment advice or a recommendation to buy or sell. — WBRam and Team Findings
+  </div>
+</section><section id="sec-max-pain" hidden>
+  <div class="top"><div class="brand"><a href="#home">← WBRam and Team Findings</a></div><div class="st" id="maxpain-st">Loading…</div></div>
+  <h1>Max Pain and IV Smile</h1>
+  <div class="sub" id="maxpain-sub">&nbsp;</div>
+  <div class="seg"><button class="on" data-u="NIFTY">NIFTY</button><button data-u="BANKNIFTY">BANKNIFTY</button></div>
+
+  <div class="kpis">
+    <div class="kpi"><span>Max pain strike</span><b class="num" id="maxpain-k1">–</b><small id="maxpain-k1s"></small></div>
+    <div class="kpi"><span>Index against max pain</span><b class="num" id="maxpain-k2">–</b><small id="maxpain-k2s"></small></div>
+    <div class="kpi"><span>IV at the money</span><b class="num" id="maxpain-k3">–</b><small id="maxpain-k3s"></small></div>
+    <div class="kpi"><span>Skew: put side less call side</span><b class="num" id="maxpain-k4">–</b><small id="maxpain-k4s"></small></div>
+  </div>
+
+  <div class="card">
+    <h2>Pain by expiry level</h2>
+    <div class="lg"><span><i style="background:var(--ce)"></i>From calls</span><span><i style="background:var(--pe)"></i>From puts</span><span><i style="background:var(--acc)"></i>Max pain strike</span><span class="mute">┆ index now</span></div>
+    <svg id="maxpain-c1" viewBox="0 0 900 320" role="img" aria-label="Total value paid to option buyers if the index expires at each strike"></svg>
+    <div class="mute" style="font-size:12px;margin-top:8px">Each bar is the total value option buyers would receive (in ₹ crore) if the index expired at that strike, using open interest as it stands now. The shortest bar is the max pain strike.</div>
+  </div>
+
+  <div class="card">
+    <h2>IV smile</h2>
+    <svg id="maxpain-c2" viewBox="0 0 900 280" role="img" aria-label="Implied volatility by strike"></svg>
+    <div class="mute" style="font-size:12px;margin-top:8px">Implied volatility of the out-of-the-money option at each strike: puts to the left of the index, calls to the right. A left side higher than the right means downside protection costs more.</div>
+  </div>
+
+  <div class="card">
+    <h2>By strike</h2>
+    <div class="scroll"><table><thead><tr><th>Strike</th><th>Call OI (lakh)</th><th>Put OI (lakh)</th><th>Pain (₹ cr)</th><th>IV %</th><th>Call</th><th>Put</th></tr></thead><tbody id="maxpain-tb"></tbody></table></div>
+  </div>
+
+  <div class="foot">
+    Max pain uses only the strikes listed and today's open interest; it shifts as positions change and is a study reference, not a forecast. IV is worked out from option prices with a forward taken from the at-the-money call and put.<br>
+    Updates by itself every few minutes during market hours. For education and study only. This is not investment advice or a recommendation to buy or sell. — WBRam and Team Findings
+  </div>
+</section><section id="sec-gamma" hidden>
+  <div class="top"><div class="brand"><a href="#home">← WBRam and Team Findings</a></div><div class="st" id="gamma-st">Loading…</div></div>
+  <h1>Gamma Exposure</h1>
+  <div class="sub" id="gamma-sub">&nbsp;</div>
+  <div class="seg"><button class="on" data-u="NIFTY">NIFTY</button><button data-u="BANKNIFTY">BANKNIFTY</button></div>
+
+  <div class="kpis">
+    <div class="kpi"><span>Net gamma exposure</span><b class="num" id="gamma-k1">–</b><small>₹ crore for a 1% index move</small></div>
+    <div class="kpi"><span>Gamma flip level</span><b class="num" id="gamma-k2">–</b><small id="gamma-k2s"></small></div>
+    <div class="kpi"><span>Largest call gamma</span><b class="num" id="gamma-k3">–</b><small id="gamma-k3s"></small></div>
+    <div class="kpi"><span>Largest put gamma</span><b class="num" id="gamma-k4">–</b><small id="gamma-k4s"></small></div>
+  </div>
+
+  <div class="card">
+    <h2>Gamma exposure by strike</h2>
+    <div class="lg"><span><i style="background:var(--pe)"></i>Calls (counted plus)</span><span><i style="background:var(--ce)"></i>Puts (counted minus)</span><span><i style="background:var(--ink);height:3px"></i>Net</span><span class="mute">┆ index now</span></div>
+    <svg id="gamma-c1" viewBox="0 0 900 340" role="img" aria-label="Gamma exposure by strike"></svg>
+  </div>
+
+  <div class="card">
+    <h2>Net gamma if the index moves</h2>
+    <svg id="gamma-c2" viewBox="0 0 900 260" role="img" aria-label="Net gamma exposure at different index levels"></svg>
+    <div class="mute" style="font-size:12px;margin-top:8px">Net exposure recalculated at index levels up to 5% either side, keeping open interest and implied volatility as they are now. Where the line crosses zero is the flip level.</div>
+  </div>
+
+  <div class="card">
+    <h2>By strike</h2>
+    <div class="scroll"><table><thead><tr><th>Strike</th><th>Call OI (lakh)</th><th>Put OI (lakh)</th><th>IV %</th><th>Call gamma (₹ cr)</th><th>Put gamma (₹ cr)</th><th>Net (₹ cr)</th></tr></thead><tbody id="gamma-tb"></tbody></table></div>
+  </div>
+
+  <div class="foot">
+    How to read: this uses the common study convention that option writers hold the other side, so call gamma is counted plus and put gamma minus. Above the flip level, net gamma is positive, a condition often linked with slower, range-bound movement; below it, with faster movement. The convention is an assumption: open interest does not show who is long or short.<br>
+    Covers only the strikes listed, one expiry. Updates by itself every few minutes during market hours. For education and study only. This is not investment advice or a recommendation to buy or sell. — WBRam and Team Findings
+  </div>
+</section>
+</div>
+<script>
+let SNAP = {};
+const SITE = true, TICKS = [];
+let STALE = false, LOADED = false;
+// Shared helpers for the WBRam Desk Tools pages.
+const $ = id => document.getElementById(id);
+const K = v => Number(v).toLocaleString("en-IN", {maximumFractionDigits: 0});
+const N2 = v => Number(v).toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const s2 = v => (v > 0 ? "+" : "") + Number(v).toFixed(2);
+const cl = v => v > 0 ? "up" : v < 0 ? "dn" : "mute";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+
+(function(root, P) {
+  const $ = id => document.getElementById(P + id);
+  function underlying(onChange) {
+    let u = "NIFTY";
+    root.querySelectorAll(".seg button").forEach(b => {
+      b.addEventListener("click", () => { u = b.dataset.u; root.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b)); onChange(); });
+    });
+    return () => u;
+  }
+  function live(name, render) {
+    const t = () => {
+      const s = SNAP[name()], st = $("st");
+      if (s) { render(s.data); st.className = "st" + (STALE ? " warn" : ""); st.textContent = (SITE ? (STALE ? "Last update · " : "Updated · ") : "Snapshot · ") + s.at; }
+      else { st.className = "st warn"; st.textContent = SITE && !LOADED ? "Loading…" : "No data for this index yet"; }
+    };
+    TICKS.push(t); t(); return t;
+  }
+
+const lk = v => (v / 1e5).toFixed(1), sg = v => (v > 0 ? "+" : "") + (v / 1e5).toFixed(1);
+const cls = (dOI, dP) => dOI >= 0 ? (dP >= 0 ? "Long build-up" : "Short build-up") : (dP >= 0 ? "Short covering" : "Long unwinding");
+const pr = (a, b) => `<span class="num">${a.toFixed(2)}</span> <small class="${cl(a - b)} num">${s2(a - b)}</small>`;
+// row: [strike, ceOI, cePrevOI, ceLtp, cePrevLtp, peOI, pePrevOI, peLtp, pePrevLtp]
+function render(d) {
+  const D = d.rows, sum = i => D.reduce((s, r) => s + r[i], 0);
+  $("sub").innerHTML = `${esc(d.und)} · expiry <b>${esc(d.expiry)}</b> · index at <b class="num">${N2(d.spot)}</b> · option data to <b>${esc(d.asof)}</b>`;
+  const atm = D.reduce((a, r) => Math.abs(r[0] - d.spot) < Math.abs(a[0] - d.spot) ? r : a)[0];
+  const ce = sum(1), cep = sum(2);
+  $("k1").textContent = ce ? (sum(5) / ce).toFixed(2) : "–";
+  $("k1s").textContent = cep ? "was " + (sum(6) / cep).toFixed(2) + " at previous close" : "";
+  const mc = D.reduce((a, r) => r[1] > a[1] ? r : a), mp = D.reduce((a, r) => r[5] > a[5] ? r : a);
+  $("k2").textContent = K(mc[0]); $("k2s").textContent = lk(mc[1]) + " lakh";
+  $("k3").textContent = K(mp[0]); $("k3s").textContent = lk(mp[5]) + " lakh";
+  const ad = D.flatMap(r => [[K(r[0]) + " CE", r[1] - r[2]], [K(r[0]) + " PE", r[5] - r[6]]]).sort((a, b) => b[1] - a[1])[0];
+  $("k4").textContent = ad[0]; $("k4s").textContent = sg(ad[1]) + " lakh";
+  const MX = Math.max(1, ...D.flatMap(r => [r[1], r[2], r[5], r[6]]));
+  const bar = (now, prev, side, c) => `<span class="bw ${side}"><em class="num">${lk(now)}</em><span class="bar"><i style="width:${prev / MX * 100}%;background:var(--${c}L)"></i><i style="width:${now / MX * 100}%;background:var(--${c});height:10px;top:5px"></i></span></span>`;
+  const R = [...D].reverse();
+  $("bars").innerHTML = R.map(r => `<div class="or${r[0] === atm ? " atm" : ""}">${bar(r[1], r[2], "L", "ce")}<span class="k num">${K(r[0])}</span>${bar(r[5], r[6], "R", "pe")}</div>`).join("");
+  trend(d.trend);
+  $("tb").innerHTML = R.map(r => {
+    const c = r[1] - r[2], p = r[5] - r[6];
+    return `<tr class="${r[0] === atm ? "atm" : ""}"><td><span class="tag">${cls(c, r[3] - r[4])}</span></td><td>${pr(r[3], r[4])}</td><td class="num ${cl(c)}">${sg(c)}</td><td class="num">${lk(r[1])}</td><td class="k2 num">${K(r[0])}</td><td class="num">${lk(r[5])}</td><td class="num ${cl(p)}">${sg(p)}</td><td>${pr(r[7], r[8])}</td><td><span class="tag">${cls(p, r[7] - r[8])}</span></td></tr>`;
+  }).join("");
+}
+function trend(T) {
+  const el = $("tr");
+  el.closest(".card").hidden = !T || T.length < 2;
+  if (!T || T.length < 2) return;
+  const W = 900, H = 260, L = 56, R = 60, Tp = 12, B = 28, n = T.length - 1;
+  const all = T.flatMap(t => [t[1] / 1e5, t[2] / 1e5]).concat(0);
+  let lo = Math.min(...all), hi = Math.max(...all); if (hi - lo < 1) hi = lo + 1;
+  const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+  const x = i => L + i * (W - L - R) / n, y = v => Tp + (hi - v) * (H - Tp - B) / (hi - lo);
+  let g = "";
+  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v.toFixed(0)}</text>`; }
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mute)" stroke-dasharray="3 4"/>`;
+  const stepLbl = Math.max(1, Math.round(n / 6));
+  T.forEach((t, i) => { if (i % stepLbl === 0) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(t[0])}</text>`; });
+  [[1, "ce"], [2, "pe"]].forEach(([k, c]) => {
+    g += `<path d="${T.map((t, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(t[k] / 1e5).toFixed(1)).join("")}" fill="none" stroke="var(--${c})" stroke-width="2.5"/>`;
+    g += `<text x="${x(n) + 6}" y="${y(T[n][k] / 1e5) + 4}" font-size="13" font-weight="700" fill="var(--${c})">${sg(T[n][k])}</text>`;
+  });
+  el.innerHTML = g;
+}
+let tick; const und = underlying(() => tick());
+tick = live(() => "oi_" + und(), render);
+
+})(document.getElementById("sec-oi"), "oi-");
+(function(root, P) {
+  const $ = id => document.getElementById(P + id);
+  function underlying(onChange) {
+    let u = "NIFTY";
+    root.querySelectorAll(".seg button").forEach(b => {
+      b.addEventListener("click", () => { u = b.dataset.u; root.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b)); onChange(); });
+    });
+    return () => u;
+  }
+  function live(name, render) {
+    const t = () => {
+      const s = SNAP[name()], st = $("st");
+      if (s) { render(s.data); st.className = "st" + (STALE ? " warn" : ""); st.textContent = (SITE ? (STALE ? "Last update · " : "Updated · ") : "Snapshot · ") + s.at; }
+      else { st.className = "st warn"; st.textContent = SITE && !LOADED ? "Loading…" : "No data for this index yet"; }
+    };
+    TICKS.push(t); t(); return t;
+  }
+
+// bar: [time, strike, index, call, put, straddle, vwap, rolled]
+function nice(span) { const p = Math.pow(10, Math.floor(Math.log10(span / 5))); return [1, 2, 5, 10].map(m => m * p).find(s => span / s <= 7) || 10 * p; }
+function plot(id, H, D, series, fmt) {
+  const W = 900, Lm = 62, R = 62, T = 12, B = 28, n = Math.max(1, D.length - 1), all = series.flatMap(s => s.v).filter(v => v > 0);
+  let lo = Math.min(...all), hi = Math.max(...all); if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
+  const step = nice(hi - lo); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => Lm + i * (W - Lm - R) / n, y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  let g = "";
+  for (let v = lo; v <= hi + 1e-9; v += step) g += `<line x1="${Lm}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${Lm - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${fmt(v)}</text>`;
+  const sl = Math.max(1, Math.round(n / 7));
+  D.forEach((d, i) => { if (i % sl === 0) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(d[0])}</text>`; });
+  series.forEach(s => {
+    const pts = s.v.map((v, i) => [i, v]).filter(p => p[1] > 0);
+    if (!pts.length) return;
+    g += `<path d="${pts.map((p, j) => (j ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join("")}" fill="none" stroke="var(--${s.c})" stroke-width="${s.w}" ${s.dash ? 'stroke-dasharray="6 4"' : ""}/>`;
+    if (s.dots) pts.forEach(([i, v]) => { if (D[i][7]) g += `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="var(--card)" stroke="var(--${s.c})" stroke-width="2"><title>${esc(D[i][0])} · strike ${D[i][1]}</title></circle>`; });
+    const [li, lv] = pts[pts.length - 1];
+    g += `<text x="${x(li) + 6}" y="${y(lv) + 4}" font-size="13" font-weight="700" fill="var(--${s.c})">${fmt(lv)}</text>`;
+  });
+  $(id).innerHTML = g;
+}
+function render(d) {
+  const D = d.bars, F = D[0], L = D[D.length - 1], ch = L[5] - F[5], dv = L[5] - L[6];
+  $("sub").innerHTML = `${esc(d.und)} · expiry <b>${esc(d.expiry)}</b> · at-the-money call + put, strike rolls with the index · data to <b>${esc(L[0])}</b>`;
+  $("k1").textContent = L[5].toFixed(2); $("k1s").textContent = "strike " + K(L[1]) + " · call " + L[3] + " + put " + L[4];
+  $("k2").textContent = s2(ch); $("k2").className = "num " + cl(ch); $("k2s").textContent = s2(ch / F[5] * 100) + "% from " + F[5].toFixed(2) + " at " + F[0];
+  if (L[6] > 0) { $("k3").textContent = s2(dv); $("k3").className = "num " + cl(dv); $("k3s").textContent = "average " + L[6].toFixed(2); }
+  $("k4").textContent = K(L[1] - L[5]) + " – " + K(L[1] + L[5]); $("k4s").textContent = "±" + (L[5] / L[1] * 100).toFixed(2) + "% of strike";
+  plot("c1", 300, D, [{v: D.map(b => b[6]), c: "vw", w: 2, dash: 1}, {v: D.map(b => b[5]), c: "acc", w: 3, dots: 1}], v => v.toFixed(v < 100 ? 1 : 0));
+  plot("c2", 200, D, [{v: D.map(b => b[2]), c: "ink", w: 2.5}], v => K(v));
+  $("tb").innerHTML = [...D].reverse().map(b => `<tr><td>${esc(b[0])}</td><td class="num">${N2(b[2])}</td><td class="num">${K(b[1])}${b[7] ? ' <small class="mute">rolled</small>' : ""}</td><td class="num">${b[3].toFixed(2)}</td><td class="num">${b[4].toFixed(2)}</td><td class="num"><b>${b[5].toFixed(2)}</b></td><td class="num">${b[6].toFixed(2)}</td><td class="num ${cl(b[5] - b[6])}">${s2(b[5] - b[6])}</td></tr>`).join("");
+}
+let tick; const und = underlying(() => tick());
+tick = live(() => "straddle_" + und(), render);
+
+})(document.getElementById("sec-straddle"), "straddle-");
+(function(root, P) {
+  const $ = id => document.getElementById(P + id);
+  function underlying(onChange) {
+    let u = "NIFTY";
+    root.querySelectorAll(".seg button").forEach(b => {
+      b.addEventListener("click", () => { u = b.dataset.u; root.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b)); onChange(); });
+    });
+    return () => u;
+  }
+  function live(name, render) {
+    const t = () => {
+      const s = SNAP[name()], st = $("st");
+      if (s) { render(s.data); st.className = "st" + (STALE ? " warn" : ""); st.textContent = (SITE ? (STALE ? "Last update · " : "Updated · ") : "Snapshot · ") + s.at; }
+      else { st.className = "st warn"; st.textContent = SITE && !LOADED ? "Loading…" : "No data for this index yet"; }
+    };
+    TICKS.push(t); t(); return t;
+  }
+
+// row: [strike, callOI, putOI, callLtp, putLtp, pain(cr), iv%]
+function render(d) {
+  const D = d.rows, lk = v => (v / 1e5).toFixed(1);
+  const mp = D.reduce((a, r) => r[5] < a[5] ? r : a);
+  $("sub").innerHTML = `${esc(d.und)} · expiry <b>${esc(d.expiry)}</b> · index at <b class="num">${N2(d.spot)}</b> · option data to <b>${esc(d.asof)}</b>`;
+  $("k1").textContent = K(mp[0]); $("k1s").textContent = "lowest total " + K(mp[5]) + " ₹ cr";
+  const gap = d.spot - mp[0];
+  $("k2").textContent = (gap > 0 ? "+" : "") + K(gap) + " pts"; $("k2").className = "num " + cl(gap);
+  $("k2s").textContent = gap > 0 ? "index is above max pain" : gap < 0 ? "index is below max pain" : "index is at max pain";
+  const iv = D.filter(r => r[6] != null), atm = iv.reduce((a, r) => Math.abs(r[0] - d.fwd) < Math.abs(a[0] - d.fwd) ? r : a, iv[0] || [0, 0, 0, 0, 0, 0, null]);
+  $("k3").textContent = atm[6] != null ? atm[6].toFixed(1) + "%" : "–"; $("k3s").textContent = atm[6] != null ? "at strike " + K(atm[0]) : "not available yet";
+  // skew: IV about 2% below the forward minus IV about 2% above it
+  const near = t => iv.reduce((a, r) => Math.abs(r[0] - t) < Math.abs(a[0] - t) ? r : a, iv[0]);
+  if (iv.length > 2) {
+    const p = near(d.fwd * 0.98), c = near(d.fwd * 1.02), sk = p[6] - c[6];
+    $("k4").textContent = (sk > 0 ? "+" : "") + sk.toFixed(1); $("k4").className = "num";
+    $("k4s").textContent = `${K(p[0])} put ${p[6].toFixed(1)}% · ${K(c[0])} call ${c[6].toFixed(1)}%`;
+  } else { $("k4").textContent = "–"; $("k4s").textContent = ""; }
+
+  const W = 900, L = 56, R = 16, n = D.length, x0 = D[0][0], x1 = D[n - 1][0];
+  const xs = k => L + (k - x0) / Math.max(1, x1 - x0) * (W - L - R - 24) + 12;
+  const lbl = (H) => { const st = Math.max(1, Math.round(n / 9)); return D.map((r, i) => i % st === 0 ? `<text x="${xs(r[0])}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${K(r[0])}</text>` : "").join(""); };
+  const spotLine = (H, T, B) => `<line x1="${xs(d.spot)}" x2="${xs(d.spot)}" y1="${T}" y2="${H - B}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${xs(d.spot)}" y="${T + 10}" text-anchor="middle" font-size="11" fill="var(--mute)">index</text>`;
+
+  { // pain bars, split into the call part and the put part
+    const H = 320, T = 18, B = 28, mx = Math.max(...D.map(r => r[5]), 1), y = v => T + (1 - v / mx) * (H - T - B), bw = Math.max(6, (W - L - R - 24) / n * 0.7);
+    let g = "";
+    for (let i = 0; i <= 4; i++) { const v = mx * i / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${K(v)}</text>`; }
+    D.forEach(r => {
+      const cPart = D.reduce((s, q) => s + q[1] * Math.max(0, r[0] - q[0]), 0) / 1e7, isMp = r === mp;
+      const yt = y(r[5]), yc = y(cPart), xb = xs(r[0]) - bw / 2;
+      g += `<rect x="${xb}" y="${yt}" width="${bw}" height="${Math.max(0, yc - yt)}" fill="var(--pe)" opacity="${isMp ? 1 : .75}"><title>${K(r[0])}: ${K(r[5])} ₹ cr</title></rect>`;
+      g += `<rect x="${xb}" y="${yc}" width="${bw}" height="${Math.max(0, H - B - yc)}" fill="var(--ce)" opacity="${isMp ? 1 : .75}"/>`;
+      if (isMp) g += `<rect x="${xb - 3}" y="${T}" width="${bw + 6}" height="${H - T - B}" fill="none" stroke="var(--acc)" stroke-width="2.5" rx="3"/>`;
+    });
+    $("c1").innerHTML = g + spotLine(H, T, B) + lbl(H);
+  }
+  { // IV smile
+    const H = 280, T = 18, B = 28, el = $("c2");
+    if (iv.length < 3) { el.innerHTML = `<text x="450" y="140" text-anchor="middle" font-size="14" fill="var(--mute)">IV not available yet</text>`; }
+    else {
+      let lo = Math.min(...iv.map(r => r[6])), hi = Math.max(...iv.map(r => r[6])); const pad = Math.max(0.5, (hi - lo) * 0.1); lo = Math.max(0, lo - pad); hi += pad;
+      const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+      let g = "";
+      for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v.toFixed(1)}%</text>`; }
+      g += `<path d="${iv.map((r, i) => (i ? "L" : "M") + xs(r[0]).toFixed(1) + " " + y(r[6]).toFixed(1)).join("")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`;
+      iv.forEach(r => g += `<circle cx="${xs(r[0])}" cy="${y(r[6])}" r="4" fill="var(--${r[0] < d.fwd ? "pe" : "ce"})"><title>${K(r[0])} ${r[0] < d.fwd ? "put" : "call"}: ${r[6].toFixed(1)}%</title></circle>`);
+      el.innerHTML = g + spotLine(H, T, B) + lbl(H);
+    }
+  }
+  $("tb").innerHTML = [...D].reverse().map(r => `<tr class="${r === mp ? "mp" : ""}${r[0] === d.atm ? " atm" : ""}"><td class="num">${K(r[0])}${r === mp ? " · max pain" : ""}</td><td class="num">${lk(r[1])}</td><td class="num">${lk(r[2])}</td><td class="num">${K(r[5])}</td><td class="num">${r[6] != null ? r[6].toFixed(1) : "–"}</td><td class="num">${r[3].toFixed(2)}</td><td class="num">${r[4].toFixed(2)}</td></tr>`).join("");
+}
+let tick; const und = underlying(() => tick());
+tick = live(() => "pain_" + und(), render);
+
+})(document.getElementById("sec-max-pain"), "maxpain-");
+(function(root, P) {
+  const $ = id => document.getElementById(P + id);
+  function underlying(onChange) {
+    let u = "NIFTY";
+    root.querySelectorAll(".seg button").forEach(b => {
+      b.addEventListener("click", () => { u = b.dataset.u; root.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b)); onChange(); });
+    });
+    return () => u;
+  }
+  function live(name, render) {
+    const t = () => {
+      const s = SNAP[name()], st = $("st");
+      if (s) { render(s.data); st.className = "st" + (STALE ? " warn" : ""); st.textContent = (SITE ? (STALE ? "Last update · " : "Updated · ") : "Snapshot · ") + s.at; }
+      else { st.className = "st warn"; st.textContent = SITE && !LOADED ? "Loading…" : "No data for this index yet"; }
+    };
+    TICKS.push(t); t(); return t;
+  }
+
+// row: [strike, callOI, putOI, callLtp, putLtp, pain, iv%, callGex, putGex]
+function render(d) {
+  const D = d.rows, G = d.gex || {curve: []}, lk = v => (v / 1e5).toFixed(1), sg = v => (v > 0 ? "+" : "") + K(v);
+  $("sub").innerHTML = `${esc(d.und)} · expiry <b>${esc(d.expiry)}</b> · index at <b class="num">${N2(d.spot)}</b> · option data to <b>${esc(d.asof)}</b>`;
+  $("k1").textContent = G.net != null ? sg(G.net) : "–"; $("k1").className = "num " + cl(G.net || 0);
+  if (G.flip != null) { $("k2").textContent = K(G.flip); const gap = d.spot - G.flip; $("k2s").textContent = "index is " + K(Math.abs(gap)) + " pts " + (gap >= 0 ? "above" : "below"); }
+  else { $("k2").textContent = "–"; $("k2s").textContent = "no crossing within 5% of the index"; }
+  const mc = D.reduce((a, r) => r[7] > a[7] ? r : a), mp = D.reduce((a, r) => r[8] < a[8] ? r : a);
+  $("k3").textContent = K(mc[0]); $("k3s").textContent = sg(mc[7]) + " ₹ cr";
+  $("k4").textContent = K(mp[0]); $("k4s").textContent = sg(mp[8]) + " ₹ cr";
+
+  const W = 900, L = 60, R = 16, n = D.length, x0 = D[0][0], x1 = D[n - 1][0];
+  { // by strike
+    const H = 340, T = 18, B = 28, xs = k => L + (k - x0) / Math.max(1, x1 - x0) * (W - L - R - 24) + 12;
+    const mx = Math.max(1, ...D.map(r => Math.max(r[7], -r[8]))), y = v => T + (mx - v) / (2 * mx) * (H - T - B), bw = Math.max(6, (W - L - R - 24) / n * 0.7);
+    let g = "";
+    for (let i = -2; i <= 2; i++) { const v = mx * i / 2; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${i ? "line" : "mute"})"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${K(v)}</text>`; }
+    D.forEach(r => {
+      const xb = xs(r[0]) - bw / 2;
+      g += `<rect x="${xb}" y="${y(r[7])}" width="${bw}" height="${y(0) - y(r[7])}" fill="var(--pe)" opacity=".8"><title>${K(r[0])} calls ${sg(r[7])}</title></rect>`;
+      g += `<rect x="${xb}" y="${y(0)}" width="${bw}" height="${y(r[8]) - y(0)}" fill="var(--ce)" opacity=".8"><title>${K(r[0])} puts ${sg(r[8])}</title></rect>`;
+    });
+    g += `<path d="${D.map((r, i) => (i ? "L" : "M") + xs(r[0]).toFixed(1) + " " + y(r[7] + r[8]).toFixed(1)).join("")}" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`;
+    g += `<line x1="${xs(d.spot)}" x2="${xs(d.spot)}" y1="${T}" y2="${H - B}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${xs(d.spot)}" y="${T + 10}" text-anchor="middle" font-size="11" fill="var(--mute)">index</text>`;
+    const st = Math.max(1, Math.round(n / 9));
+    D.forEach((r, i) => { if (i % st === 0) g += `<text x="${xs(r[0])}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${K(r[0])}</text>`; });
+    $("c1").innerHTML = g;
+  }
+  { // profile
+    const C = G.curve, H = 260, T = 18, B = 28, el = $("c2");
+    if (C.length < 3) { el.innerHTML = `<text x="450" y="130" text-anchor="middle" font-size="14" fill="var(--mute)">Not available yet</text>`; }
+    else {
+      const a = C[0][0], b = C[C.length - 1][0], xs = v => L + (v - a) / (b - a) * (W - L - R);
+      let lo = Math.min(0, ...C.map(c => c[1])), hi = Math.max(0, ...C.map(c => c[1])); const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+      const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+      let g = "";
+      for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${K(v)}</text>`; }
+      g += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mute)"/>`;
+      g += `<path d="${C.map((c, i) => (i ? "L" : "M") + xs(c[0]).toFixed(1) + " " + y(c[1]).toFixed(1)).join("")}" fill="none" stroke="var(--acc)" stroke-width="3"/>`;
+      g += `<line x1="${xs(d.spot)}" x2="${xs(d.spot)}" y1="${T}" y2="${H - B}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${xs(d.spot)}" y="${T + 10}" text-anchor="middle" font-size="11" fill="var(--mute)">index</text>`;
+      if (G.flip != null) g += `<circle cx="${xs(G.flip)}" cy="${y(0)}" r="6" fill="var(--card)" stroke="var(--acc)" stroke-width="3"/><text x="${xs(G.flip)}" y="${y(0) - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--acc)">flip ${K(G.flip)}</text>`;
+      for (let i = 0; i < C.length; i += 5) g += `<text x="${xs(C[i][0])}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${K(C[i][0])}</text>`;
+      el.innerHTML = g;
+    }
+  }
+  $("tb").innerHTML = [...D].reverse().map(r => `<tr><td class="num">${K(r[0])}</td><td class="num">${lk(r[1])}</td><td class="num">${lk(r[2])}</td><td class="num">${r[6] != null ? r[6].toFixed(1) : "–"}</td><td class="num up">${sg(r[7])}</td><td class="num dn">${sg(r[8])}</td><td class="num ${cl(r[7] + r[8])}"><b>${sg(r[7] + r[8])}</b></td></tr>`).join("");
+}
+let tick; const und = underlying(() => tick());
+tick = live(() => "pain_" + und(), render);
+
+})(document.getElementById("sec-gamma"), "gamma-");
+const NAMES = ["home", "oi", "straddle", "max-pain", "gamma"];
+function route() {
+  const h = NAMES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  NAMES.forEach(n => document.getElementById("sec-" + n).hidden = n !== h);
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route); route();
+if (SITE) {
+  const marketOpen = () => { const d = new Date(Date.now() + 5.5 * 3600e3), m = d.getUTCHours() * 60 + d.getUTCMinutes(); return d.getUTCDay() >= 1 && d.getUTCDay() <= 5 && m >= 560 && m <= 930; };
+  const load = async () => {
+    try {
+      const j = await fetch("data.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.json());
+      SNAP = j.sets || {}; LOADED = true;
+      STALE = marketOpen() && Date.now() / 1000 - (j.ts || 0) > 1200;
+      TICKS.forEach(t => t());
+    } catch (e) { LOADED = true; TICKS.forEach(t => t()); }
+  };
+  load(); setInterval(load, 60000);
+}
+</script>
+</body>
+</html>
